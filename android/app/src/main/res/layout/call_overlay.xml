@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayRoot"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/overlay_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Status Bar Spacer -->
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="24dp" />
+
+    <!-- Connection Status Indicator -->
+    <LinearLayout
+        android:id="@+id/connectionStatus"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/status_connected_bg"
+        android:padding="8dp"
+        android:layout_marginBottom="16dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="visible">
+
+        <ImageView
+            android:id="@+id/statusIcon"
+            android:src="@drawable/ic_wifi"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginEnd="6dp"
+            android:tint="@color/green" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:text="Wi-Fi Call"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/green"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <!-- Call Duration -->
+    <TextView
+        android:id="@+id/callDuration"
+        android:text="00:00"
+        android:textSize="24sp"
+        android:textColor="@android:color/white"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Phone Number -->
+    <TextView
+        android:id="@+id/phoneNumber"
+        android:text="Unknown"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <!-- Contact Name -->
+    <TextView
+        android:id="@+id/contactName"
+        android:text="Unknown"
+        android:textSize="16sp"
+        android:textColor="#CCCCCC"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Spacer -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Content Tabs -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@drawable/tab_container_bg"
+        android:layout_margin="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="180dp">
+
+        <!-- Tab Headers -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="48dp">
+
+            <TextView
+                android:id="@+id/tabMyDetails"
+                android:text="My Details"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/blue"
+                android:gravity="center"
+                android:background="@drawable/tab_selected_bg"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tabCallScript"
+                android:text="Call Script"
+                android:textSize="14sp"
+                android:textColor="#CCCCCC"
+                android:gravity="center"
+                android:background="@drawable/tab_unselected_bg"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Tab Content -->
+        <ScrollView
+            android:id="@+id/tabContentScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tabContent"
+                android:text="No details available"
+                android:textSize="14sp"
+                android:textColor="@android:color/white"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- Call Control Buttons -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="30dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Keypad Button -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp">
+
+            <ImageButton
+                android:id="@+id/keypadButton"
+                android:src="@drawable/ic_dialpad"
+                android:background="@drawable/circle_button_bg"
+                android:contentDescription="Keypad"
+                android:layout_width="56dp"
+                android:layout_height="56dp" />
+
+            <TextView
+                android:text="Keypad"
+                android:textSize="12sp"
+                android:textColor="#CCCCCC"
+                android:layout_marginTop="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Mute Button -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp">
+
+            <ImageButton
+                android:id="@+id/muteButton"
+                android:src="@drawable/ic_mic"
+                android:background="@drawable/circle_button_bg"
+                android:contentDescription="Mute"
+                android:layout_width="56dp"
+                android:layout_height="56dp" />
+
+            <TextView
+                android:text="Mute"
+                android:textSize="12sp"
+                android:textColor="#CCCCCC"
+                android:layout_marginTop="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Speaker Button -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp">
+
+            <ImageButton
+                android:id="@+id/speakerButton"
+                android:src="@drawable/ic_speaker_off"
+                android:background="@drawable/circle_button_bg"
+                android:contentDescription="Speaker"
+                android:layout_width="56dp"
+                android:layout_height="56dp" />
+
+            <TextView
+                android:text="Speaker"
+                android:textSize="12sp"
+                android:textColor="#CCCCCC"
+                android:layout_marginTop="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- More Button -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp">
+
+            <ImageButton
+                android:id="@+id/moreButton"
+                android:src="@drawable/ic_more_horiz"
+                android:background="@drawable/circle_button_bg"
+                android:contentDescription="More"
+                android:layout_width="56dp"
+                android:layout_height="56dp" />
+
+            <TextView
+                android:text="More"
+                android:textSize="12sp"
+                android:textColor="#CCCCCC"
+                android:layout_marginTop="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bottom Action Buttons -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="30dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="40dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Record Button -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp">
+
+            <ImageButton
+                android:id="@+id/recordButton"
+                android:src="@drawable/ic_record"
+                android:background="@drawable/circle_button_bg"
+                android:contentDescription="Record"
+                android:layout_width="60dp"
+                android:layout_height="60dp" />
+
+            <TextView
+                android:id="@+id/recordText"
+                android:text="Record"
+                android:textSize="12sp"
+                android:textColor="#CCCCCC"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- End Call Button -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp">
+
+            <ImageButton
+                android:id="@+id/endCallButton"
+                android:src="@drawable/ic_call_end"
+                android:background="@drawable/end_call_button_bg"
+                android:contentDescription="End Call"
+                android:layout_width="60dp"
+                android:layout_height="60dp" />
+
+            <TextView
+                android:text="End Call"
+                android:textSize="12sp"
+                android:textColor="#CCCCCC"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
