@@ -47,3 +47,41 @@ Designed as a BDR (Business Development Representative) tool for efficient calli
    ```bash
    git clone https://github.com/CyberAli-eng/LambdaTest_Dialer.git
    cd LambdaTest_Dialer
+Install Flutter dependencies:
+
+flutter pub get
+
+
+Run on device:
+
+flutter run
+
+## 🔒 Permissions Required
+
+- **SYSTEM_ALERT_WINDOW** → For overlay
+
+- **RECORD_AUDIO** → For call recording
+
+- **READ_CONTACTS** → To fetch phone contacts
+
+- **CALL_PHONE** → To place calls
+
+- **READ_PHONE_STATE** → To detect call status
+
+(Motorola & some OEMs may need extra background/overlay permissions manually enabled.)
+
+## 🗺 Roadmap
+
+ - Fix OEM-specific overlay restrictions (Motorola, Xiaomi, Oppo)
+
+ - Add search + filters for call logs
+
+ - Add CRM API integration (future)
+
+ - Improve UI polish with Material 3 design
+
+ - Export logs + recordings
+
+## 🤝 Contributing
+
+- PRs are welcome. Please fork, create a branch, and submit a pull request.
