@@ -41,11 +41,6 @@ Designed as a BDR (Business Development Representative) tool for efficient calli
 
 ---
 
-## 📱 Screenshots
-*(Add screenshots of Overlay, Logs, Feedback form, Contact details here)*
-
----
-
 ## ⚡ Setup
 
 1. Clone the repo:
